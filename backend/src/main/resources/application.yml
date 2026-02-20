@@ -1,0 +1,70 @@
+
+spring:
+  application:
+    name: flowpay-distribution
+
+  datasource:
+    url: jdbc:h2:mem:flowpay
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  profiles:
+    active: dev
+
+server:
+  port: 8080
+
+# AWS SQS FIFO Configuration
+aws:
+  sqs:
+    enabled: true
+    endpoint: ${AWS_SQS_ENDPOINT:}
+    region: ${AWS_REGION:us-east-1}
+    queue-name: ${AWS_SQS_QUEUE_NAME:flowpay-attendances.fifo}
+    access-key-id: ${AWS_ACCESS_KEY_ID:}
+    secret-access-key: ${AWS_SECRET_ACCESS_KEY:}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:flowpay}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USER:flowpay}
+    password: ${DB_PASS:flowpay123}
+
+  h2:
+    console:
+      enabled: false
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true

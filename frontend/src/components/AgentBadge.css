@@ -1,0 +1,151 @@
+
+.agent-badge-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.agent-badge {
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s;
+}
+
+.agent-badge.clickable {
+  cursor: pointer;
+}
+
+.agent-badge.clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.agent-badge.available {
+  background-color: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.agent-badge.busy {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+}
+
+.agent-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.agent-name {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #1a1a2e;
+}
+
+.agent-count {
+  font-size: 0.75rem;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.expand-icon {
+  font-size: 0.7rem;
+  color: #9ca3af;
+}
+
+.capacity-bar {
+  height: 4px;
+  background-color: #e5e7eb;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.capacity-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* Lista de atendimentos expandida */
+.attendances-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background-color: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.loading {
+  text-align: center;
+  padding: 1rem;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.attendance-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background-color: white;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  gap: 1rem;
+}
+
+.attendance-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.attendance-customer {
+  font-size: 0.875rem;
+  color: #1f2937;
+}
+
+.attendance-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.attendance-subject {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.attendance-time {
+  font-size: 0.7rem;
+  color: #9ca3af;
+}
+
+.btn-complete {
+  padding: 0.5rem 1rem;
+  background-color: #10b981;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.btn-complete:hover {
+  background-color: #059669;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-complete:active {
+  transform: translateY(0);
+}

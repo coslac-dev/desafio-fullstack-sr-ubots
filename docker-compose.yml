@@ -1,0 +1,145 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: flowpay-postgres
+    environment:
+      POSTGRES_DB: flowpay
+      POSTGRES_USER: flowpay
+      POSTGRES_PASSWORD: flowpay123
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/src/main/resources/db/migration:/docker-entrypoint-initdb.d
+    command: >
+      postgres
+      -c listen_addresses='*'
+      -c password_encryption=scram-sha-256
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flowpay -d flowpay"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    profiles:
+      - dev
+      - prod-docker
+
+  localstack:
+    image: localstack/localstack:3.4
+    container_name: flowpay-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=sqs
+      - DEFAULT_REGION=us-east-1
+      - DEBUG=1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    profiles:
+      - dev
+
+  backend-dev:
+    build: ./backend
+    container_name: flowpay-backend-dev
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=flowpay
+      - DB_USER=flowpay
+      - DB_PASS=flowpay123
+      - AWS_SQS_ENDPOINT=http://localstack:4566
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=localstack
+      - AWS_SECRET_ACCESS_KEY=localstack
+      - AWS_SQS_QUEUE_NAME=flowpay-attendances.fifo
+    networks:
+      default:
+        aliases:
+          - backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      localstack:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/api/dashboard"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    profiles:
+      - dev
+
+  backend-prod-docker:
+    build: ./backend
+    container_name: flowpay-backend-prod-docker
+    ports:
+      - "8080:8080"
+    env_file:
+      - ./backend/.env.docker
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=flowpay
+      - DB_USER=flowpay
+      - DB_PASS=flowpay123
+    networks:
+      default:
+        aliases:
+          - backend  # ← Adiciona alias "backend" para o nginx encontrar
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/api/dashboard"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    profiles:
+      - prod-docker
+
+  backend-prod-external:
+    build: ./backend
+    container_name: flowpay-backend-prod-external
+    ports:
+      - "8080:8080"
+    env_file:
+      - ./backend/.env.external
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+    networks:
+      default:
+        aliases:
+          - backend
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/api/dashboard"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    profiles:
+      - prod-external
+
+  frontend:
+    build: ./frontend
+    container_name: flowpay-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8080
+    depends_on:
+      backend-prod-docker:
+        condition: service_healthy
+    profiles:
+      - dev
+      - prod-docker
+      - prod-external
+
+volumes:
+  postgres_data:

@@ -1,0 +1,76 @@
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.summary-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  border-top: 3px solid transparent;
+  transition: transform 0.2s;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+}
+
+.card-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.card-label {
+  font-size: 0.85rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.card-total {
+  border-top-color: #1a1a2e;
+}
+
+.card-total .card-value {
+  color: #1a1a2e;
+}
+
+.card-progress {
+  border-top-color: #3b82f6;
+}
+
+.card-progress .card-value {
+  color: #3b82f6;
+}
+
+.card-waiting {
+  border-top-color: #f59e0b;
+}
+
+.card-waiting .card-value {
+  color: #f59e0b;
+}
+
+.card-completed {
+  border-top-color: #10b981;
+}
+
+.card-completed .card-value {
+  color: #10b981;
+}
+
+@media (max-width: 768px) {
+  .summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+}
